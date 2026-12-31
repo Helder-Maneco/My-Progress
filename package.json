@@ -1,7 +1,7 @@
 {
-  "name": "metas_anti_punheta",
-  "version": "1.0.0",
-  "description": "Parar de bater punheta",
+  "name": "My Progress",
+  "version": "1.0.1",
+  "description": "monitor de habitos",
   "main": "master_mode.js",
   "scripts": {
     "test": "tsx --test tests/*.test.ts",
@@ -11,7 +11,7 @@
     "build:frontend": "tsc -p tsconfig.frontend.json"
   },
   "keywords": [
-    "punheta"
+    "rotina, typescript"
   ],
   "author": "Flix",
   "license": "MIT",
