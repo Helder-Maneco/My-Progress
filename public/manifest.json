@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "MyProgress",
+  "short_name": "MyProgress",
+  "description": "Acompanha os teus objectivos e o teu progresso.",
+  "lang": "pt",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0d0c",
+  "theme_color": "#0b0d0c",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "strict": true,
+    "rootDir": "public/js",
+    "outDir": "public/build/js",
+    "skipLibCheck": true,
+    "lib": ["ES2022", "DOM"]
+  },
+  "include": ["public/js/**/*.ts"],
+  "exclude": ["public/build"]
+}

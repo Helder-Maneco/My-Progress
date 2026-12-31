@@ -1,0 +1,32 @@
+{
+  "name": "metas_anti_punheta",
+  "version": "1.0.0",
+  "description": "Parar de bater punheta",
+  "main": "master_mode.js",
+  "scripts": {
+    "test": "tsx --test tests/*.test.ts",
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "build:frontend": "tsc -p tsconfig.frontend.json"
+  },
+  "keywords": [
+    "punheta"
+  ],
+  "author": "Flix",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.3.0",
+    "sqlite3": "^6.0.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  },
+  "allowScripts": {
+    "sqlite3@6.0.1": true,
+    "esbuild@0.28.2": true
+  }
+}

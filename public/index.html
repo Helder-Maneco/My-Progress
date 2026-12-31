@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0d0c">
+  <meta name="description" content="Acompanha os teus objectivos e o teu progresso.">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <title>My Progress</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <h1>My Progress</h1>
+    <p>Acompanha o teu progresso.</p>
+  </header>
+
+  <main class="container">
+
+    <section class="stats">
+      <article class="stat-card">
+        <span>Maior sequência actual</span>
+        <strong id="current-streak">0</strong>
+      </article>
+
+      <article class="stat-card">
+        <span>Melhor sequência</span>
+        <strong id="best-streak">0</strong>
+      </article>
+
+      <article class="stat-card">
+        <span>Interrupções</span>
+        <strong id="total-interruptions">0</strong>
+      </article>
+    </section>
+
+    <!-- Estatísticas gerais -->
+    <section class="statistics-section">
+      <h2>Estatísticas gerais</h2>
+
+      <div id="general-statistics" class="statistics-grid">
+        <p>A carregar estatísticas...</p>
+      </div>
+
+      <div class="chart-card">
+        <h3>Actividade mensal</h3>
+        <div id="general-monthly-chart">
+          <p>A carregar gráfico...</p>
+        </div>
+      </div>
+
+      <!-- Estatísticas individuais -->
+      <div class="individual-statistics">
+        <h2>Estatísticas por objectivo</h2>
+
+        <select id="statistics-goal-select">
+          <option value="">Selecciona um objectivo</option>
+        </select>
+
+        <div id="goal-statistics">
+          <p>Selecciona um objectivo para consultar as estatísticas.</p>
+        </div>
+
+        <div class="chart-card">
+          <h3>Evolução da sequência</h3>
+          <div id="goal-streak-chart">
+            <p>Selecciona um objectivo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <h2>Novo objectivo</h2>
+
+      <form id="goal-form">
+        <input name="title" placeholder="Nome do objectivo" required>
+        <textarea name="description" placeholder="Descrição"></textarea>
+
+        <label>Meta em dias</label>
+        <input name="target_days" type="number" min="1" required>
+
+        <label>Data de início</label>
+        <input name="start_date" type="date" required>
+
+        <button type="submit">Adicionar objectivo</button>
+      </form>
+    </section>
+
+    <section class="form-section">
+      <h2>Registar interrupção</h2>
+
+      <form id="record-form">
+        <select name="goal_id" id="record-goal" required>
+          <option value="">Selecciona um objectivo</option>
+        </select>
+
+        <label>Data da interrupção</label>
+        <input name="event_date" type="date" required>
+
+        <input name="cause" placeholder="Causa">
+        <textarea name="description" placeholder="O que aconteceu?"></textarea>
+        <textarea name="lesson" placeholder="O que aprendeste?"></textarea>
+
+        <button type="submit" class="warning-button">
+          Registar interrupção
+        </button>
+      </form>
+    </section>
+
+    <section class="goals-section">
+      <h2>Os meus objectivos</h2>
+
+      <div id="goals-list">
+        <p>A carregar objectivos...</p>
+      </div>
+    </section>
+
+    <section class="milestones-section">
+      <h2>Conquistas</h2>
+
+      <div id="milestones-list">
+        <p>A carregar conquistas...</p>
+      </div>
+    </section>
+
+    <p id="app-message" role="status"></p>
+
+  </main>
+
+  <script src="/build/js/app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js")
+          .catch(error => console.error("Erro no Service Worker:", error));
+      });
+    }
+  </script>
+</body>
+</html>
